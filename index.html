@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KidCal</title>
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="face" viewBox="0 0 120 120" overflow="visible"><g stroke="#1d2352" stroke-width="3" stroke-linejoin="round"><circle cx="25" cy="32" r="17" fill="#f7892b"/><circle cx="95" cy="32" r="17" fill="#f7892b"/><path d="M60 20c32 0 49 20 49 48 0 29-22 46-49 46S11 97 11 68c0-28 17-48 49-48z" fill="#f7892b"/></g><circle cx="25" cy="32" r="8" fill="#ffd0c2"/><circle cx="95" cy="32" r="8" fill="#ffd0c2"/><path d="M60 112c-24 0-40-11-45-30 10-8 25-8 33 0 4-6 20-6 24 0 8-8 23-8 33 0-5 19-21 30-45 30z" fill="#fff7ea"/><ellipse cx="41" cy="55" rx="13" ry="14" fill="#fff7ea"/><ellipse cx="79" cy="55" rx="13" ry="14" fill="#fff7ea"/><path d="M54 22h12l-6 22zM38 25l9-2 2 15zM82 25l-9-2-2 15zM12 58l17 4-18 6zM108 58l-17 4 18 6zM13 76l15 1-13 8zM107 76l-15 1 13 8z" fill="#1d2352"/><circle cx="43" cy="57" r="7.5" fill="#1d2352"/><circle cx="77" cy="57" r="7.5" fill="#1d2352"/><circle cx="45.5" cy="54" r="2.6" fill="#fff"/><circle cx="79.5" cy="54" r="2.6" fill="#fff"/><path d="M50 90c3 11 17 11 20 0z" fill="#df3129"/><path d="M60 84v6M60 90c-5 6-13 5-16-1M60 90c5 6 13 5 16-1" fill="none" stroke="#1d2352" stroke-width="3" stroke-linecap="round"/><path d="M51 74h18c0 6-5 11-9 11s-9-5-9-11z" fill="#1d2352"/></symbol>
+  <symbol id="tiger" viewBox="0 0 120 120" overflow="visible"><use href="#face" width="120" height="120"/><g id="hat"></g></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="6" ry="5"/><circle cx="4.5" cy="10.5" r="2.5"/><circle cx="9" cy="5.5" r="2.7"/><circle cx="15" cy="5.5" r="2.7"/><circle cx="19.5" cy="10.5" r="2.5"/></symbol>
+  <symbol id="i-test" viewBox="0 0 48 48"><path d="M11 5h20l7 7v31H11z" fill="#fff"/><path d="M11 5h20l7 7v31H11zM17 17h9M17 25h14M17 33h8"/><path d="m27 36 13-13 4 4-13 13-5 1z" fill="#ffd028"/></symbol>
+  <symbol id="i-homework" viewBox="0 0 48 48"><path d="M24 13C18 8 11 8 5 9v28c6-1 13-1 19 4 6-5 13-5 19-4V9c-6-1-13-1-19 4z" fill="#fff"/><path d="M24 13v28M11 17c3 0 5 0 8 2M11 25c3 0 5 0 8 2M37 17c-3 0-5 0-8 2M37 25c-3 0-5 0-8 2"/></symbol>
+  <symbol id="i-practice" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="m24 16 8 6-3 9H19l-3-9z" fill="currentColor"/><path d="M24 16V5M32 22l10-4M29 31l6 9M19 31l-6 9M16 22 6 18"/></symbol>
+  <symbol id="i-birthday" viewBox="0 0 48 48"><path d="M7 25h34v17H7z" fill="#fff"/><path d="M7 25h34v17H7zM7 32c4 5 7 5 11 0 4 5 8 5 12 0 4 5 7 5 11 0M24 25V15"/><path d="M24 4c4 5 4 10 0 10s-4-5 0-10z" fill="#ffd028"/></symbol>
+  <symbol id="i-other" viewBox="0 0 48 48"><path d="m24 5 6 12 13 2-9 9 2 14-12-7-12 7 2-14-9-9 13-2z" fill="#ffd028"/></symbol>
+</svg>
+
+<div id="scene" aria-hidden="true">
+  <svg class="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg>
+  <svg class="corner l" viewBox="0 0 400 320"></svg>
+  <svg class="corner r" viewBox="0 0 400 320"></svg>
+  <svg class="peek" viewBox="0 0 120 130"><use href="#tiger" width="120" height="120"/><path d="M14 130v-16a14 14 0 0 1 28 0v16zM78 130v-16a14 14 0 0 1 28 0v16z" fill="#f7892b" stroke="#1d2352" stroke-width="3"/><path d="M24 102v9M32 102v9M88 102v9M96 102v9" stroke="#1d2352" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="ground"></div>
+</div>
+
+<header>
+  <h1><svg aria-hidden="true"><use href="#tiger"/></svg>KidCal</h1>
+  <button id="settings-open" class="plain">Settings</button>
+  <button id="themes-open">Themes</button>
+  <button id="summary">Summary</button>
+  <button id="add" class="main">Add something</button>
+</header>
+
+<main>
+  <section id="pad" aria-label="Next up"></section>
+
+  <section id="calendar" aria-labelledby="month">
+    <div class="bar">
+      <h2 id="month" aria-live="polite"></h2>
+      <button id="now" class="plain">Back to today</button>
+      <button id="prev" class="round" aria-label="Month before">‹</button>
+      <button id="next" class="round" aria-label="Month after">›</button>
+    </div>
+    <table><thead><tr></tr></thead><tbody></tbody></table>
+  </section>
+
+  <div id="lists">
+    <section id="left" aria-labelledby="left-h" hidden><h2 id="left-h">Still to do</h2><ul></ul></section>
+    <section id="today" aria-labelledby="today-h"><h2 id="today-h">To do today</h2><ul></ul></section>
+    <section id="soon" aria-labelledby="soon-h"><h2 id="soon-h">Coming up</h2><ul></ul></section>
+    <div id="notify"></div>
+  </div>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-h">
+  <form method="dialog">
+    <h2 id="editor-h">Add something</h2>
+    <fieldset id="kinds"><legend>What is it?</legend></fieldset>
+    <label for="title">What's it called?</label>
+    <input id="title" maxlength="80" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true">
+    <p id="fixed" role="status"></p>
+    <button type="button" id="symbol"></button>
+    <fieldset id="days"><legend>What day?</legend><div class="chips"></div>
+      <label for="date">Or pick a date</label><input id="date" type="date" required></fieldset>
+    <fieldset id="study"><legend>Want to study for it?</legend><div class="chips"></div></fieldset>
+    <label class="switch" id="weekly-row"><input id="weekly" type="checkbox"> Every week</label>
+    <p id="hint"></p>
+    <div class="actions">
+      <button type="submit" value="save" class="main">Save</button>
+      <button type="button" class="plain" data-close>Cancel</button>
+      <button type="button" class="danger" id="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="picker" aria-labelledby="picker-h">
+  <h2 id="picker-h">Pick a symbol</h2>
+  <label for="find">Search</label>
+  <input id="find" type="search" placeholder="dog, pizza, piano…" autocomplete="off">
+  <div id="groups"></div>
+  <div id="grid"></div>
+  <div class="actions"><button type="button" id="no-symbol">No symbol</button><button type="button" class="plain" data-close>Cancel</button></div>
+</dialog>
+
+<dialog id="themes" aria-labelledby="themes-h">
+  <h2 id="themes-h">Pick a theme</h2>
+  <div id="theme-list"></div>
+  <div class="actions"><button type="button" class="main" data-close>Done</button></div>
+</dialog>
+
+<dialog id="show" aria-labelledby="show-h">
+  <div class="burst" aria-hidden="true"></div>
+  <button type="button" class="round" data-close aria-label="Close summary">✕</button>
+  <h2 id="show-h">Summary!</h2>
+  <div class="actor" aria-hidden="true">
+    <div class="leap-x"><div class="leap-y"><svg id="rig" viewBox="0 0 300 330" overflow="visible">
+      <ellipse class="ground-shadow" cx="150" cy="316" rx="95" ry="12" fill="#1d2352" opacity=".25"/>
+      <g class="squash" stroke="#1d2352" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <g class="tail" fill="none"><path d="M196 282c62 10 92-34 66-86" stroke-width="30"/><path d="M196 282c62 10 92-34 66-86" stroke="#f7892b" stroke-width="22"/><path d="M228 276l6 12M254 258l12 8M266 230l14-2" stroke-width="7"/></g>
+        <ellipse cx="112" cy="304" rx="30" ry="17" fill="#f7892b"/><ellipse cx="188" cy="304" rx="30" ry="17" fill="#f7892b"/>
+        <path d="M150 150c50 0 68 70 62 118-4 30-30 40-62 40s-58-10-62-40c-6-48 12-118 62-118z" fill="#f7892b"/>
+        <path d="M150 190c28 0 40 40 36 72-3 24-18 34-36 34s-33-10-36-34c-4-32 8-72 36-72z" fill="#fff7ea" stroke="none"/>
+        <path d="M91 232l18 4-19 7zM209 232l-18 4 19 7zM92 262l17 1-15 8zM208 262l-17 1 15 8z" fill="#1d2352" stroke="none"/>
+        <g class="arm l" fill="none"><path d="M104 196L74 250" stroke-width="32"/><path d="M104 196L74 250" stroke="#f7892b" stroke-width="24"/><path d="M82 222l12 7" stroke-width="6"/></g>
+        <g class="arm r" fill="none"><path d="M196 196l30 54" stroke-width="32"/><path d="M196 196l30 54" stroke="#f7892b" stroke-width="24"/><path d="M218 222l-12 7" stroke-width="6"/></g>
+        <g class="head"><use href="#tiger" x="50" y="-12" width="200" height="200"/>
+          <g class="lids" fill="#f7892b" stroke="none"><circle cx="121.7" cy="83" r="14"/><circle cx="178.3" cy="83" r="14"/></g>
+          <g class="roar"><path d="M112 134h76c4 52-16 66-38 66s-42-14-38-66z" fill="#8f1d1d"/><path d="M128 180c6-14 38-14 44 0-6 12-12 16-22 16s-16-4-22-16z" fill="#ff8f86" stroke="none"/><path d="M118 136l9 18 9-18zM164 136l9 18 9-18z" fill="#fff" stroke-width="3"/></g>
+        </g>
+      </g>
+      <g class="lines" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M28 96L-20 74M24 140l-52 2M272 96l48-22M276 140l52 2M60 28L34-12M240 28l26-40"/></g>
+      <g class="dust" fill="#fff"><circle cx="60" cy="312" r="13"/><circle cx="40" cy="306" r="9"/><circle cx="240" cy="312" r="13"/><circle cx="262" cy="306" r="9"/></g>
+    </svg></div></div>
+    <p id="says"></p>
+  </div>
+  <div id="picks"></div>
+  <div id="report" aria-live="polite" hidden></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="ask-h">
+  <form method="dialog"><h2 id="ask-h"></h2><p id="ask-p"></p><div class="actions"></div></form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-h">
+  <form method="dialog">
+    <h2 id="settings-h">Settings</h2>
+    <label for="remind">Remind me at</label>
+    <select id="remind"></select>
+    <label class="switch"><input id="sound" type="checkbox"> Sounds</label>
+    <h3>Keep your calendar safe</h3>
+    <p>Your calendar is saved only in this browser. Save a copy in case it gets cleared.</p>
+    <div class="actions">
+      <button type="button" id="backup">Save a copy</button>
+      <button type="button" id="restore">Load a copy</button>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <div class="actions"><button class="main">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

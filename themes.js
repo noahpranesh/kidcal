@@ -1,0 +1,48 @@
+// Each theme: page colours, a repeating wall pattern, a ground strip, art for both bottom corners, and something for the tiger to wear.
+// Corner art is drawn in a 400 x 320 box standing on its bottom edge. Hats are drawn on the 120 x 120 tiger face.
+const svg = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`)}")`;
+const each = (list, draw) => list.map(draw).join('');
+
+const leaf = (x, y, turn, size, fill) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"><path d="M0 0c-44-50-40-130 0-195C40-130 44-50 0 0z" fill="${fill}"/><path d="M0 0v-170M0-50l-20-18M0-50l20-18M0-85l-22-20M0-85l22-20M0-120l-17-18M0-120l17-18" fill="none" stroke="#0d5a3a" stroke-width="3" stroke-linecap="round"/></g>`;
+const plant = each([[-80, '#158053'], [80, '#158053'], [-28, '#158053'], [28, '#158053'], [-54, '#27a36a'], [54, '#27a36a'], [0, '#37bd7c']], ([turn, fill]) => leaf(200, 320, turn, 1.15, fill));
+const grass = each(Array.from({ length: 21 }, (_, i) => i), i => {
+  const x = 14 + i * 19, tall = 38 + (i * 37) % 46, lean = (i * 17) % 24 - 12;
+  return `<path d="M${x - 11} 90Q${x - 6 + lean / 2} ${90 - tall / 2} ${x + lean} ${90 - tall}Q${x + 9 + lean / 2} ${90 - tall / 2} ${x + 13} 90z" fill="${['#158053', '#27a36a', '#37bd7c'][i % 3]}"/>`;
+}) + '<path d="M0 78h410v12H0z" fill="#158053"/>';
+const tree = (x, size) => `<g transform="translate(${x} 320) scale(${size})"><path d="M-12 0h24v-50h-24z" fill="#7a4a2c"/><path d="M0-250l48 80H-48zM0-200l66 95H-66zM0-140L84-34H-84z" fill="#1f7a62"/><path d="M0-250l22 37-12-5-10 10-10-10-12 5zM0-200l28 40-14-6-14 12-14-12-14 6zM0-140l34 42-16-6-18 14-18-14-16 6z" fill="#fff"/></g>`;
+const lolly = (x, y, r, a, b) => `<path d="M${x} ${y}V320" stroke="#fff" stroke-width="12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${a}"/><path d="M${x} ${y}a${r * .25} ${r * .25} 0 0 1 ${r * .5} 0a${r * .5} ${r * .5} 0 0 1-${r} 0a${r * .72} ${r * .72} 0 0 1 ${r * 1.45} 0" fill="none" stroke="${b}" stroke-width="${r * .17}" stroke-linecap="round"/>`;
+const coral = (x, size, fill) => `<path transform="translate(${x} 320) scale(${size})" d="M0 0v-150M0-50c-50 0-55-30-55-70M0-80c50 0 50-30 50-75M-55-85c-25 0-28-15-28-35M50-110c25 0 25-15 25-35" fill="none" stroke="${fill}" stroke-width="26" stroke-linecap="round"/>`;
+const fish = (x, y, size, fill) => `<g transform="translate(${x} ${y}) scale(${size})"><path d="M-38 0l-34-24v48z" fill="${fill}"/><ellipse rx="46" ry="29" fill="${fill}"/><path d="M-6-28q12 28 0 56" fill="none" stroke="#fff" stroke-width="8"/><circle cx="24" cy="-6" r="6" fill="#1d2352"/></g>`;
+
+export const THEMES = {
+  jungle: { name: 'Jungle', wall: ['#ffd23f', '#ffb936'], shade: '#dba80f', ink: '#1d2352',
+    pattern: svg(360, 300, '<g fill="#f5a81c"><path d="M15 45q70-34 140 4-70-12-140-4zM215 95q62 30 130-8-66 50-130 8zM25 170q50 34 120 10-66 40-120-10zM205 215q60-38 135 0-70-16-135 0zM70 265q50-26 105 4-55-12-105-4zM235 20q40 22 85 2-42 34-85-2z"/></g>'),
+    ground: svg(410, 90, grass), left: plant, right: plant, hat: '' },
+  ocean: { name: 'Ocean', wall: ['#8be7ee', '#35a9dd'], shade: '#1f7fb5', ink: '#10304f',
+    pattern: svg(340, 300, each([[40, 60, 14], [150, 30, 8], [260, 90, 18], [90, 170, 9], [210, 200, 12], [310, 250, 7], [50, 260, 16]], ([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>`)),
+    ground: svg(410, 90, '<path d="M0 45q50-26 103 0t103 0 103 0 101 0v45H0z" fill="#f2d08b"/><g fill="#d9ad5c"><circle cx="60" cy="66" r="4"/><circle cx="150" cy="74" r="3"/><circle cx="250" cy="62" r="5"/><circle cx="350" cy="76" r="3"/></g>'),
+    left: coral(130, 1.3, '#ff7d6b') + coral(260, .8, '#ff9ed2') + fish(330, 60, .7, '#ffb52e'), right: coral(280, 1.2, '#a06be0') + coral(140, .8, '#ffa94d') + fish(150, 90, .9, '#ff7d6b'),
+    hat: '<path d="M105 70q12-4 12-18V16" fill="none" stroke="#1d2352" stroke-width="11" stroke-linecap="round"/><path d="M105 70q12-4 12-18V16" fill="none" stroke="#ff5f57" stroke-width="6" stroke-linecap="round"/><path d="M10 54h100" stroke="#1d2352" stroke-width="7"/><rect x="22" y="36" width="76" height="40" rx="18" fill="#bdf0ff" fill-opacity=".55" stroke="#1d2352" stroke-width="5"/><path d="M34 46q4-5 12-5" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>' },
+  space: { name: 'Space', wall: ['#242863', '#4a3a9c'], shade: '#161a45', ink: '#ffffff',
+    pattern: svg(340, 320, each([[40, 50, 3], [120, 140, 2], [200, 40, 2.5], [290, 110, 3], [70, 240, 2], [180, 270, 3], [310, 230, 2], [250, 190, 1.5]], ([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`) + '<path d="M150 90l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM270 285l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe27a"/>'),
+    ground: svg(410, 90, '<path d="M0 40q100-24 205 0t205 0v50H0z" fill="#c9c6e8"/><g fill="#a5a1d1"><ellipse cx="80" cy="64" rx="26" ry="8"/><ellipse cx="220" cy="72" rx="18" ry="6"/><ellipse cx="330" cy="58" rx="30" ry="9"/></g>'),
+    left: '<circle cx="170" cy="170" r="78" fill="#ff9f5a"/><path d="M96 150q74 26 148 0M100 196q70 24 140 0" stroke="#e87a3a" stroke-width="13" fill="none"/><ellipse cx="170" cy="172" rx="128" ry="26" fill="none" stroke="#ffe27a" stroke-width="12" transform="rotate(-16 170 172)"/>',
+    right: '<g transform="rotate(14 220 170)"><path d="M180 225l-34 46 38-8zM260 225l34 46-38-8z" fill="#ff5f57"/><path d="M220 45c48 44 54 120 40 190h-80c-14-70-8-146 40-190z" fill="#fff"/><path d="M220 45c20 18 32 42 39 68h-78c7-26 19-50 39-68z" fill="#ff5f57"/><circle cx="220" cy="150" r="21" fill="#6fd3ff" stroke="#1d2352" stroke-width="6"/><path d="M196 238h48l-24 56z" fill="#ffc41f"/></g>',
+    hat: '<circle cx="60" cy="64" r="58" fill="#bfe4ff" fill-opacity=".25" stroke="#fff" stroke-width="6"/><circle cx="60" cy="64" r="61" fill="none" stroke="#1d2352" stroke-width="2"/><path d="M22 34q10-14 24-18" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>' },
+  snow: { name: 'Snow', wall: ['#8fd0ff', '#d8f0ff'], shade: '#6cb0e0', ink: '#14305c',
+    pattern: svg(320, 300, each([[50, 60, 1], [180, 40, .7], [270, 130, 1.1], [100, 180, .8], [220, 240, .9], [30, 270, .6]], ([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-18v36M-16-9l32 18M16-9l-32 18M-5-14l5 5 5-5M-5 14l5-5 5 5" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>`)),
+    ground: svg(410, 90, '<path d="M0 40q100-38 205 0t205 0v50H0z" fill="#fff"/><path d="M0 66q100-20 205 0t205 0v24H0z" fill="#dcecfa"/>'),
+    left: tree(120, 1.15) + tree(260, .8), right: tree(290, 1.1) + tree(160, .75),
+    hat: '<path d="M16 46C20 14 38 4 60 4s40 10 44 42z" fill="#2456e6" stroke="#1d2352" stroke-width="3"/><rect x="10" y="36" width="100" height="17" rx="8.5" fill="#fff" stroke="#1d2352" stroke-width="3"/><circle cx="60" cy="4" r="11" fill="#ff5f57" stroke="#1d2352" stroke-width="3"/>' },
+  candy: { name: 'Candy', wall: ['#ffb8dc', '#ffdcb8'], shade: '#e58cb9', ink: '#4a1746',
+    pattern: svg(320, 300, each([[30, 40, 20, '#ff5f8f'], [130, 70, -50, '#fff'], [240, 30, 70, '#8a5cf0'], [290, 130, 10, '#35b8e0'], [70, 150, -30, '#ffc41f'], [190, 170, 40, '#ff5f8f'], [40, 250, 80, '#35b8e0'], [150, 270, -10, '#8a5cf0'], [260, 240, 30, '#fff']], ([x, y, turn, fill]) => `<rect x="-11" y="-4" width="22" height="8" rx="4" fill="${fill}" transform="translate(${x} ${y}) rotate(${turn})"/>`)),
+    ground: svg(410, 90, '<path d="M0 34q34-24 68 0t68 0 68 0 68 0 68 0 70 0v56H0z" fill="#fff6ee"/><path d="M0 66h410v24H0z" fill="#b5713f"/><path d="M0 60h410v12H0z" fill="#ff8fc0"/>'),
+    left: lolly(140, 120, 72, '#ff5f8f', '#fff') + lolly(270, 200, 46, '#8a5cf0', '#ffd0ea'), right: lolly(270, 110, 74, '#35b8e0', '#fff') + lolly(150, 205, 46, '#ffc41f', '#fff'),
+    hat: '<path d="M34 34L60-14 86 34q-26 10-52 0z" fill="#8a5cf0" stroke="#1d2352" stroke-width="3" stroke-linejoin="round"/><circle cx="53" cy="22" r="5" fill="#ffc41f"/><circle cx="68" cy="27" r="5" fill="#fff"/><circle cx="62" cy="7" r="4" fill="#ff8fc0"/><circle cx="60" cy="-14" r="9" fill="#ffc41f" stroke="#1d2352" stroke-width="3"/>' },
+  dino: { name: 'Dino', wall: ['#c9ec7c', '#ffd98a'], shade: '#9cc04c', ink: '#23401c',
+    pattern: svg(340, 300, each([[50, 60, 20], [200, 40, -15], [290, 150, 30], [110, 170, -25], [220, 250, 10], [30, 260, 40]], ([x, y, turn]) => `<path transform="translate(${x} ${y}) rotate(${turn})" d="M0 16C-14 16-12 0-18-14l10 8L0-22 8-6l10-8C12 0 14 16 0 16z" fill="#fff" fill-opacity=".45"/>`)),
+    ground: svg(410, 90, grass),
+    left: '<path d="M30 320L150 110h70L350 320z" fill="#8a5a44"/><path d="M150 110h70l22 38-24-8-14 34-18-30-22 26-12-38-24 16z" fill="#ff6a3d"/><g fill="#fff" fill-opacity=".8"><circle cx="186" cy="70" r="26"/><circle cx="216" cy="44" r="20"/><circle cx="160" cy="44" r="16"/></g>',
+    right: '<path d="M60 320c10-80 60-120 130-116 34 2 50-10 54-50l4-50c4-40 74-44 84-8 6 24-14 36-44 34-6 60 0 110-18 190z" fill="#3fa66a"/><path d="M120 222l10-26 18 18 12-28 18 22 16-26 14 24" fill="#ffb52e"/><circle cx="296" cy="92" r="7" fill="#1d2352"/><path d="M306 116q12 2 20-6" stroke="#1d2352" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M130 250h34v70h-34zM220 250h34v70h-34z" fill="#2f8753"/>',
+    hat: '<path d="M8 62C4 22 30 2 60 2s56 20 52 60c-8-18-26-26-52-26S16 44 8 62z" fill="#3fa66a" stroke="#1d2352" stroke-width="3" stroke-linejoin="round"/><path d="M30 12L34-8 48 5 60-14 72 5 86-8 90 12z" fill="#ffb52e" stroke="#1d2352" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="22" r="4" fill="#1d2352"/><circle cx="80" cy="22" r="4" fill="#1d2352"/>' },
+};

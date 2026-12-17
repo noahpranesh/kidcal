@@ -1,0 +1,224 @@
+/* A bright wall calendar. Paper is always white; themes.js sets the wall, pattern, ground and tiger outfit. */
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--wall:#ffd23f;--wall2:#ffb936;--shade:#dba80f;--on-wall:#1d2352;--sun:#ffd23f;--ink:#1d2352;--soft:#545a80;--line:#e3e5f2;--red:#df3129;--blue:#2456e6;--deep:#1638a3;--round:"Fredoka","Arial Rounded MT Bold","Google Sans",ui-rounded,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.4 "Fredoka","Google Sans",ui-rounded,system-ui,sans-serif}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3,.word,.number,.count,.main,.day{font-family:var(--round)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;padding:6px 18px;border:0;border-radius:16px;background:#eceefb;font-weight:600;cursor:pointer}
+button.main{background:var(--blue);color:#fff;font-size:18px;box-shadow:0 5px 0 var(--deep);padding-inline:24px}
+button.main:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+button.plain{background:none;text-decoration:underline;text-underline-offset:4px}
+button.danger{background:none;color:#b3261e;margin-left:auto}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+svg use{stroke-linejoin:round;stroke-linecap:round}
+.icon use,.kind use{fill:none;stroke:var(--ink);stroke-width:3}
+
+header{color:var(--on-wall);display:flex;align-items:center;gap:8px;max-width:1400px;margin:auto;padding:14px 20px}
+h1{font-size:30px;display:flex;align-items:center;gap:8px;margin-right:auto}
+h1 svg{width:50px;height:50px;overflow:visible}
+header button:not(.plain,.main){background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shade)}
+header :focus-visible{outline-color:var(--on-wall)}
+main{display:grid;grid-template-columns:clamp(230px,27vw,330px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;max-width:1400px;margin:auto;padding:4px 20px 130px;align-items:start}
+#pad,#calendar,#lists>section{background:#fff;border-radius:24px;box-shadow:0 6px 0 var(--shade)}
+
+#pad{position:relative;padding:60px 20px 20px;overflow:hidden;min-height:250px}
+#pad::before{content:"";position:absolute;inset:0 0 auto;height:42px;background:radial-gradient(circle at 25% 50%,var(--wall) 8px,#0000 9px),radial-gradient(circle at 75% 50%,var(--wall) 8px,#0000 9px),var(--red)}
+.count{font-weight:600;font-size:30px;line-height:1}
+.number{font-size:104px;font-weight:700;color:var(--red);line-height:.95}
+.word{font-weight:700;font-size:clamp(36px,4vw,50px);line-height:1.05;color:var(--red)}
+.what{font-size:21px;line-height:1.2;margin-top:6px;padding-right:88px;min-height:50px;overflow-wrap:break-word}
+.paws{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px;padding-right:84px}
+.paws svg{width:24px;height:24px;fill:#f0781a}
+.tiger{position:absolute;right:8px;bottom:6px}
+.tiger svg{display:block;width:96px;height:96px;overflow:visible}
+
+#calendar{grid-column:2;grid-row:1/3;padding:18px;container-type:inline-size}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar h2{font-size:32px;line-height:1.1;margin-right:auto}
+.round{width:46px;padding:0;border-radius:50%;font-size:30px;line-height:1}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:5px}
+th{font-size:15px;font-weight:600;color:var(--soft);padding:2px 0}
+td{position:relative;height:88px;vertical-align:top;background:#f5f6fd;border-radius:14px;padding:4px}
+td:not(.past){cursor:pointer}
+td:not(.past):hover{background:#e6ebff}
+td.past,td.out{background:#fafafe}td.past .day,td.out .day{color:#6b7092}
+td.now{background:#fff1bd;box-shadow:inset 0 0 0 4px var(--sun)}
+.day{display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:none;font-size:18px;font-weight:600}
+td.now .day{background:var(--red);color:#fff}
+.sticker{display:flex;align-items:center;gap:3px;width:100%;min-height:24px;margin-top:3px;padding:1px 3px 1px 2px;border:2px solid #fff;border-radius:9px;box-shadow:0 1px 4px #1d235240;font-size:12.5px;line-height:1.1;text-align:left;transform:rotate(-1.5deg)}
+.sticker:nth-child(odd){transform:rotate(1.5deg)}
+.sticker:hover{transform:scale(1.05)}
+.sticker .icon{width:17px;font-size:14px}
+.sticker span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sticker.step{background:#fff;border:2px dashed #e0664c;box-shadow:none;transform:none;min-height:24px;font-size:12px}
+.sticker.step .icon{width:14px;font-size:12px}
+.sticker.done{opacity:.65}.sticker.done span{text-decoration:line-through}
+.sticker.new{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}}
+.test{background:#ff9f8c}.homework{background:#8fbcff}.practice{background:#83dc9f}.birthday{background:#ffa8d6}.other{background:#cdb2ff}
+@container (max-width:640px){td{height:78px;padding:3px}.sticker{justify-content:center;padding:1px}.sticker span{display:none}.sticker .icon{width:20px;font-size:17px}.bar h2{font-size:26px}table{border-spacing:3px}}
+
+#lists{grid-column:1;display:grid;gap:20px}
+#lists>section{padding:18px}
+#lists h2{font-size:22px}
+ul{list-style:none;display:grid;gap:12px;margin-top:12px}
+li.none{color:var(--soft)}
+.card{display:flex;align-items:center;gap:8px}
+.card .open{flex:1;display:flex;align-items:center;gap:10px;text-align:left;background:none;padding:0;font-weight:400}
+.card b{display:block;font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.card small{display:block;font-size:14.5px;line-height:1.3;color:var(--soft)}
+.card.done b{text-decoration:line-through}
+.pic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.pic .icon{width:32px;font-size:29px}
+.tick{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:14px;background:#fff;border:3px solid var(--ink);font-size:26px;line-height:1}
+.tick:hover{background:#dff6e6}
+.tick[aria-pressed=true]{background:#1c8545;border-color:#1c8545;color:#fff}
+#notify{font-size:15px;display:grid;gap:8px;justify-items:start;padding:14px 18px;background:#fff;border-radius:20px}
+#notify:empty{display:none}
+#notify button{background:var(--sun)}
+
+dialog{width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:28px;padding:clamp(18px,4vw,30px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#1d235299}
+dialog form{display:grid;gap:12px}
+dialog h2{font-size:30px;line-height:1.1}dialog h3{font-size:20px;margin-top:10px}
+legend,dialog label{font-weight:600}
+input:not([type=checkbox],[type=radio]),select{width:100%;min-height:52px;border:3px solid var(--ink);border-radius:16px;padding:6px 14px;background:#fff;font-size:18px}
+#kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#kinds legend{margin-bottom:8px}
+.kind{display:grid;justify-items:center;gap:2px;padding:12px 2px 8px;border-radius:20px;font-size:15px;cursor:pointer;border:4px solid #fff;box-shadow:0 2px 6px #1d235240}
+.kind svg{width:48px;height:48px}
+.kind input{position:absolute;opacity:0}
+.kind:has(:checked){border-color:var(--ink);transform:rotate(-3deg) scale(1.05)}
+.kind:has(:focus-visible){outline:4px solid var(--blue);outline-offset:3px}
+.chips,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.chips button{padding-inline:14px}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.switch{display:flex;align-items:center;gap:12px;min-height:46px}
+.switch input{width:26px;height:26px;accent-color:var(--blue)}
+#hint:empty{display:none}#hint,#settings p{color:var(--soft);font-size:16px}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 22px;white-space:pre-line;font-weight:600}
+#toast:empty{display:none}
+#toast button{background:var(--sun);color:var(--ink)}
+.star{position:fixed;width:22px;height:22px;pointer-events:none;background:var(--red);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:fly .9s ease-out forwards}
+.star:nth-of-type(odd){background:var(--blue)}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+
+/* A picked symbol or a drawing. Colour emoji fonts first, so every device shows the colourful one. */
+.icon{flex:none;display:grid;place-items:center;font-style:normal;line-height:1.15;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.icon svg{display:block;width:100%;aspect-ratio:1}
+#symbol{display:flex;align-items:center;gap:12px;justify-self:start;padding:6px 18px 6px 6px}
+#fixed{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+#fixed:empty{display:none}
+#fixed button{min-height:36px;padding:2px 14px}
+#picker{width:min(720px,calc(100vw - 20px))}
+#picker[open]{display:flex;flex-direction:column;gap:10px;height:min(680px,calc(100dvh - 20px));overflow:hidden}
+#groups{display:flex;flex-wrap:wrap;gap:6px}
+#groups button{min-height:38px;padding:2px 12px;font-size:15px}
+#groups [aria-pressed=true]{background:var(--ink);color:#fff}
+#grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));align-content:start;gap:4px;padding:4px}
+#grid button{height:54px;padding:0;background:none;font:34px/1 "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+#grid button:hover{background:#fff1bd}
+#grid p{grid-column:1/-1}
+
+/* The scene behind the calendar */
+body{min-height:100vh;background:var(--pattern),linear-gradient(var(--wall),var(--wall2)) fixed}
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#scene svg{position:absolute;overflow:visible}
+.sun{width:260px;right:-60px;top:-110px;fill:#fff;opacity:.35}
+.corner{width:clamp(260px,32vw,440px);bottom:30px}
+.corner.l{left:-90px}.corner.r{right:-90px}
+.peek{width:clamp(130px,17vw,210px);left:clamp(60px,9vw,150px);bottom:22px}
+.ground{position:absolute;inset:auto 0 0;height:90px;background:var(--ground) repeat-x bottom}
+
+#theme-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#theme-list button{display:grid;justify-items:center;gap:4px;padding:12px 4px;border:4px solid #fff;box-shadow:0 2px 8px #1d235250;font-size:18px}
+#theme-list svg{width:min(96px,80%);overflow:visible}
+#theme-list [aria-pressed=true]{border-color:var(--ink)}
+
+/* The summary show: sunburst, the word slams in, the tiger leaps, lands, roars, and the roar throws out the cards. */
+#show{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:clamp(10px,2.5vh,28px) 16px;background:#ffb52e;overflow:hidden;animation:iris .4s ease-out}
+#show[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px)}
+#show>*{position:relative}
+.burst{position:absolute!important;z-index:-1;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;background:repeating-conic-gradient(#ffd23f 0 9deg,#ffb52e 9deg 18deg);animation:turn 60s linear infinite}
+#show .round{position:absolute;right:16px;top:16px;z-index:2;font-size:20px;background:#fff}
+#show h2{font-size:clamp(44px,11vmin,104px);font-weight:700;color:#fff;-webkit-text-stroke:clamp(8px,1.8vmin,16px) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--red));transform:rotate(-3deg);animation:slam .4s .15s both,shake .5s 1.6s}
+.actor{display:flex;align-items:center;justify-content:center}
+#rig{display:block;height:clamp(150px,40vh,360px);overflow:visible}
+.leap-x{animation:leap-x .6s .45s linear both}
+.leap-y{animation:leap-y .6s .45s both}
+#rig g,#rig ellipse{transform-box:view-box}
+.squash{transform-origin:150px 312px;animation:land .4s 1.05s both,roar-body .7s 1.45s,breathe 2.4s 2.4s ease-in-out infinite}
+.head{transform-origin:150px 170px;animation:roar-head .7s 1.45s}
+.roar{transform-origin:150px 134px;transform:scaleY(0);animation:roar .7s 1.45s}
+.arm.l{transform-origin:104px 196px;animation:arm-l .7s 1.45s}
+.arm.r{transform-origin:196px 196px;animation:arm-r .7s 1.45s}
+.tail{transform-origin:196px 282px;animation:wag 1.1s ease-in-out infinite alternate}
+.lids{transform-origin:150px 69px;transform:scaleY(0);animation:blink 3.4s 2.6s infinite}
+.lines{opacity:0;transform-origin:150px 120px;animation:lines .55s 1.6s}
+.dust{opacity:0;transform-origin:150px 312px;animation:dust .5s 1.05s}
+.ground-shadow{transform-origin:150px 316px;animation:shadow .6s .45s both}
+#picks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#picks button{display:grid;padding:12px 26px;border:4px solid var(--ink);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink);animation:fling .5s calc(1.65s + var(--i)*.1s) cubic-bezier(.2,1.5,.4,1) both}
+#picks b{font-size:26px;line-height:1.2}#picks small{font-size:14px;font-weight:500;color:var(--soft)}
+#picks button:hover{background:#fff1bd}#picks button:active{translate:0 4px;box-shadow:0 2px 0 var(--ink)}
+#picks [aria-pressed=true]{background:var(--ink);color:#fff}
+#says{max-width:260px;padding:12px 18px;border:4px solid var(--ink);border-radius:22px 22px 22px 4px;background:#fff;font-size:20px;font-weight:600;line-height:1.2}
+#says:empty{display:none}
+#show.reading{justify-content:flex-start}
+.reading h2{display:none}
+.reading #rig{height:clamp(90px,19vh,150px)}
+.reading .actor{gap:10px;margin-top:6px}
+.reading #picks{order:-1;margin-right:52px;margin-left:52px;gap:8px}.reading #picks button{padding:6px 18px;box-shadow:0 4px 0 var(--ink)}.reading #picks b{font-size:19px}.reading #picks small{display:none}
+#report{width:min(760px,100%);min-height:0;overflow:auto;display:grid;gap:12px;padding:clamp(16px,3vw,26px);background:#fff;border:4px solid var(--ink);border-radius:26px;animation:rise .35s cubic-bezier(.2,1.3,.4,1)}
+#report h3{font-size:32px;line-height:1;margin:0}.dates{color:var(--soft)}
+.counts{display:flex;flex-wrap:wrap;gap:8px}.counts:empty{display:none}.counts span{padding:4px 14px;border-radius:14px;font-weight:500}.counts b{font-size:22px}
+#report ul:not(.spoken){margin:0;gap:8px}#report ul li{display:flex;align-items:center;gap:10px;font-weight:500}
+#report .pic{width:34px;height:34px;border-radius:10px}#report .pic .icon{width:24px;font-size:21px}
+#report .pic.step{background:#fff;border:2px dashed #e0664c}
+ol{list-style:none;margin:0;padding:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week li{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:6px 2px;border-radius:12px;background:#f5f6fd}
+.weeks{display:grid;gap:6px}.weeks li{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:8px;min-height:46px;padding:5px 12px;border-radius:12px;background:#f5f6fd}
+.weeks span{display:flex;flex-wrap:wrap;gap:5px}.weeks .pic{display:grid}
+#report li.now{background:#fff1bd;box-shadow:inset 0 0 0 3px var(--sun)}
+.spoken{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#report label{display:grid;gap:6px}progress{width:100%;height:20px;accent-color:#1c8545}
+@keyframes iris{from{clip-path:circle(0 at 75% 5%)}to{clip-path:circle(150% at 75% 5%)}}
+@keyframes turn{to{rotate:360deg}}
+@keyframes slam{from{transform:scale(3.4) rotate(-14deg);opacity:0}55%{transform:scale(.88) rotate(-1deg);opacity:1}78%{transform:scale(1.07) rotate(-4deg)}}
+@keyframes shake{20%{transform:rotate(-5deg) translate(-8px,4px)}40%{transform:rotate(-1deg) translate(8px,-4px)}60%{transform:rotate(-4deg) translate(-5px,2px)}80%{transform:rotate(-2deg) translate(3px,0)}}
+@keyframes leap-x{from{transform:translateX(-75vw)}}
+@keyframes leap-y{from{transform:translateY(8vh) rotate(-28deg);animation-timing-function:cubic-bezier(.2,.6,.5,1)}50%{transform:translateY(-24vh) rotate(6deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}}
+@keyframes land{0%{transform:none}30%{transform:scale(1.28,.66)}62%{transform:scale(.93,1.09)}}
+@keyframes roar-body{25%{transform:scale(1.12,.84)}48%,78%{transform:scale(.94,1.09)}}
+@keyframes roar-head{25%{transform:translateY(10px)}48%,78%{transform:rotate(-7deg) translateY(-8px)}60%{transform:rotate(-4deg) translateY(-6px)}70%{transform:rotate(-9deg) translateY(-8px)}}
+@keyframes roar{25%{transform:scaleY(0)}45%,80%{transform:scaleY(1)}}
+@keyframes arm-l{25%{transform:rotate(-12deg)}48%,78%{transform:rotate(100deg)}}
+@keyframes arm-r{25%{transform:rotate(12deg)}48%,78%{transform:rotate(-100deg)}}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes blink{0%,7%,100%{transform:scaleY(0)}2%,5%{transform:scaleY(1)}}
+@keyframes lines{0%{opacity:0;transform:scale(.7)}25%,70%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes dust{0%{opacity:.95;transform:scaleX(.8)}100%{opacity:0;transform:scaleX(1.5) translateY(-14px)}}
+@keyframes shadow{0%,75%{transform:scale(.3);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.02,.975)}}
+@keyframes fling{from{transform:translate(calc((1 - var(--i))*150px),-28vh) scale(0) rotate(-50deg)}}
+@keyframes rise{from{transform:translateY(60px) scale(.94);opacity:0}}
+
+@media(max-width:680px){
+  .peek{left:calc(50% - 65px)}
+  #theme-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header{flex-wrap:wrap}#add{order:1}#settings-open,#themes-open,#summary{order:2}h1{flex:1 0 calc(100% - 160px)}#settings-open,#themes-open,#summary{flex:1 0 28%}
+  .reading .actor{gap:26px}
+  .weeks li{grid-template-columns:92px 1fr;padding:5px 8px}.weeks b{font-size:15px;white-space:nowrap}
+  #picks{gap:8px}.reading #picks{margin-inline:0 52px;gap:5px}.reading #picks button{padding-inline:11px}
+  header{padding:10px 12px}h1{font-size:25px}h1 svg{width:40px;height:40px}header button{padding-inline:8px}header .main{font-size:15px;padding-inline:12px;white-space:nowrap}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:16px;padding:4px 12px 120px}
+  #calendar,#lists{grid-column:1;grid-row:auto}#calendar{padding:12px 8px}.bar{padding-left:8px}
+  #pad{min-height:0}.number{font-size:76px}td{height:68px}
+  #kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){#show,#show *,.star{animation:none!important}.star{display:none}.sticker.new{animation:none}}
